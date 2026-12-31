@@ -37,6 +37,11 @@ async function handleSearch() {
         return;
     }
 
+    if (searchTerm.length < 3) {
+    showError("Please enter at least 3 characters to search.");
+    return;
+}
+
     try {
         searchBtn.disabled = true;
         showLoading();
@@ -57,8 +62,12 @@ async function handleSearch() {
             block: "start"
         });
 
-    } catch (error) {
+   } catch (error) {
+    if (error.message.toLowerCase().includes("too many results")) {
+        showError("Your search is too broad. Please enter a more specific movie title.");
+    } else {
         showError(error.message);
+    }
 
     } finally {
         hideLoading();
