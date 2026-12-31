@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">Movie<span>Explorer</span></div>
+
+        <nav>
+            <a href="#" id="homeLink">Home</a>
+            <a href="#resultsHeading">Discover</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+    <h1>Find Your Next Movie</h1>
+
+    <p>Your favourite movies, all in one place.</p>
+
+    <form class="search-container" id="searchForm">
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search for movies..."
+        aria-label="Movie title"
+    >
+
+    <button type="submit" id="searchBtn">Search</button>
+
+</form>
+</section>
+
+    <main class="movie-section">
+
+        <h2 id="resultsHeading">Explore Movies</h2>
+
+        <div id="loading" class="loading hidden" role="status">
+            Loading movies...
+        </div>
+
+        <p id="errorMessage" class="error-message hidden" role="alert"></p>
+        
+        <div id="movieContainer" class="movie-container">
+
+    <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">🎬</div>
+        <h3>Ready to discover?</h3>
+        <p>Search for your favourite movies and explore their details.</p>
+    </div>
+
+</div>
+    </main>
+    <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
